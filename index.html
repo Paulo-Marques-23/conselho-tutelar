@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Informações, orientações e canais oficiais de proteção dos direitos de crianças e adolescentes em Santa Rita - MA.">
+  <title>Conselho Tutelar | Santa Rita - MA</title>
+  <style>
+    :root {
+      --blue: #124b83;
+      --blue-dark: #0b3158;
+      --blue-light: #eaf3fb;
+      --green: #23845b;
+      --ink: #183047;
+      --muted: #607386;
+      --paper: #f6f9fc;
+      --white: #fff;
+      --line: #dce6ef;
+      --shadow: 0 14px 35px rgba(15, 52, 86, .09);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { color: inherit; }
+    .topbar { background: var(--blue-dark); color: #eaf4ff; font-size: .88rem; }
+    .topbar-inner, .nav-inner, .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .topbar-inner { display:flex; justify-content:space-between; gap:16px; padding:9px 0; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav-inner { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:12px; text-decoration:none; min-width: 230px; }
+    .brand-mark { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; color:white; background:linear-gradient(145deg,#1c70b7,#0b3158); font-size:1.35rem; box-shadow:0 7px 18px #124b8330; }
+    .brand strong { display:block; font-size:1rem; line-height:1.2; color:var(--blue-dark); }
+    .brand small { display:block; color:var(--muted); font-size:.78rem; margin-top:3px; }
+    nav { display:flex; align-items:center; gap:22px; }
+    nav a { text-decoration:none; font-size:.91rem; font-weight:650; color:#36536d; }
+    nav a:hover { color:var(--blue); }
+    .menu-btn { display:none; border:1px solid var(--line); background:white; border-radius:10px; padding:9px 12px; font-size:1.1rem; }
+    .hero { background: radial-gradient(circle at 82% 25%, #2d78b7 0, transparent 32%), linear-gradient(120deg,#0b3158,#155b96); color:white; overflow:hidden; }
+    .hero-inner { min-height:470px; display:grid; grid-template-columns:1.12fr .88fr; align-items:center; gap:38px; padding:68px 0; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; border:1px solid #ffffff50; background:#ffffff12; padding:7px 12px; border-radius:99px; font-size:.82rem; font-weight:700; letter-spacing:.02em; }
+    h1 { font-size:clamp(2.3rem,5vw,3.75rem); line-height:1.08; letter-spacing:-.04em; margin:20px 0 18px; max-width:650px; }
+    .hero p { max-width:590px; color:#e0edf8; font-size:1.08rem; margin:0 0 28px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:11px; padding:12px 18px; text-decoration:none; font-weight:750; border:1px solid transparent; transition:.2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-primary { background:white; color:var(--blue-dark); }
+    .btn-outline { border-color:#ffffff80; color:white; }
+    .hero-art { min-height:280px; display:grid; place-items:center; position:relative; }
+    .shield { width:min(310px,80vw); aspect-ratio:1; border-radius:42% 42% 48% 48%; background:linear-gradient(145deg,#ffffff25,#ffffff0a); border:1px solid #ffffff55; display:grid; place-items:center; position:relative; transform:rotate(-5deg); box-shadow:0 25px 60px #001a3340; }
+    .shield:before { content:""; position:absolute; inset:18px; border:1px dashed #ffffff70; border-radius:inherit; }
+    .shield-icon { font-size:8rem; transform:rotate(5deg); filter:drop-shadow(0 12px 15px #001a3350); }
+    .floating-note { position:absolute; right:0; bottom:8px; background:white; color:var(--blue-dark); padding:14px 17px; border-radius:14px; box-shadow:var(--shadow); font-weight:750; transform:rotate(2deg); }
+    section { padding:76px 0; }
+    .section-head { max-width:690px; margin:0 auto 36px; text-align:center; }
+    .kicker { color:var(--green); text-transform:uppercase; font-size:.78rem; letter-spacing:.12em; font-weight:850; }
+    h2 { color:var(--blue-dark); font-size:clamp(1.8rem,3vw,2.5rem); letter-spacing:-.03em; line-height:1.15; margin:9px 0 12px; }
+    .section-head p { color:var(--muted); margin:0; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:25px; box-shadow:var(--shadow); }
+    .card-icon { width:48px; height:48px; border-radius:14px; background:var(--blue-light); display:grid; place-items:center; font-size:1.45rem; margin-bottom:17px; }
+    .card h3 { margin:0 0 8px; color:var(--blue-dark); font-size:1.12rem; }
+    .card p { margin:0; color:var(--muted); font-size:.95rem; }
+    .about { background:var(--paper); }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; align-items:center; gap:54px; }
+    .about-panel { background:linear-gradient(145deg,#dcecf9,#f3f8fc); border-radius:24px; min-height:310px; display:grid; place-items:center; padding:30px; }
+    .about-symbol { width:190px; height:190px; border-radius:50%; background:white; display:grid; place-items:center; font-size:6rem; box-shadow:var(--shadow); }
+    .about-copy h2 { margin-top:8px; }
+    .about-copy p { color:var(--muted); }
+    .highlight { border-left:4px solid var(--green); background:white; padding:14px 17px; border-radius:0 12px 12px 0; margin-top:20px; color:#36536d; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; counter-reset:step; }
+    .step { border:1px solid var(--line); border-radius:var(--radius); padding:24px; position:relative; }
+    .step:before { counter-increment:step; content:"0" counter(step); display:block; color:var(--green); font-size:1.5rem; font-weight:900; margin-bottom:12px; }
+    .step h3 { margin:0 0 7px; color:var(--blue-dark); }
+    .step p { margin:0; color:var(--muted); font-size:.94rem; }
+    .alert-section { background:#fff8eb; }
+    .alert-box { display:flex; align-items:center; gap:18px; max-width:900px; margin:auto; border:1px solid #f0d8a8; background:#fffdf8; border-radius:18px; padding:25px; }
+    .alert-icon { font-size:2rem; }
+    .alert-box h3 { margin:0 0 5px; color:#744d0c; }
+    .alert-box p { margin:0; color:#765f35; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .contact-card { border-radius:var(--radius); padding:27px; background:var(--blue-dark); color:white; }
+    .contact-card h3 { margin:0 0 10px; font-size:1.3rem; }
+    .contact-card p { color:#d7e8f7; }
+    .contact-card .btn { background:white; color:var(--blue-dark); margin-top:8px; }
+    .contact-info { border:1px solid var(--line); border-radius:var(--radius); padding:27px; }
+    .contact-info h3 { margin-top:0; color:var(--blue-dark); }
+    .placeholder { background:#fff8eb; border:1px dashed #dfbd78; color:#75551a; padding:12px 14px; border-radius:10px; font-size:.9rem; }
+    footer { background:#082744; color:#d6e4f1; padding:28px 0; font-size:.88rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    footer strong { color:white; }
+    @media (max-width:800px) {
+      .hero-inner,.about-grid { grid-template-columns:1fr; }
+      .hero-inner { padding:55px 0 45px; }
+      .hero-art { min-height:230px; }
+      .shield { width:220px; }
+      .shield-icon { font-size:6rem; }
+      .cards,.steps { grid-template-columns:1fr 1fr; }
+      nav { display:none; position:absolute; top:76px; left:0; right:0; padding:18px 22px; background:white; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; }
+      nav.open { display:flex; }
+      .menu-btn { display:block; }
+    }
+    @media (max-width:560px) {
+      .topbar-inner { font-size:.76rem; }
+      .topbar-inner span:last-child { display:none; }
+      .brand { min-width:0; }
+      .brand strong { font-size:.88rem; }
+      .brand small { font-size:.7rem; }
+      .cards,.steps,.contact-grid { grid-template-columns:1fr; }
+      section { padding:58px 0; }
+      .container,.topbar-inner,.nav-inner { width:min(100% - 30px,1120px); }
+      .hero p { font-size:1rem; }
+      .floating-note { right:-5px; bottom:0; font-size:.85rem; }
+    }
+    //CSS do Credito no rodapé
+    .site-credit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #a1a1aa;
+    font-family: sans-serif;
+    font-size: 12px;
+    }
+    .site-credit strong {
+    color: #ffffff;
+    font-weight: 500;
+    }
+    .site-credit a {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 5px 8px;
+    border: 1px solid #303038;
+    border-radius: 30px;
+    background: #0D1B2A;
+    color: #1565C0;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+    }
+    .site-credit a:hover {
+    border-color: #1565C0;
+    background: #082744;
+    }
+    .site-credit i {
+    font-size: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>Santa Rita – Maranhão</span>
+      <span>Proteção integral de crianças e adolescentes</span>
+    </div>
+  </div>
+  <header>
+    <div class="nav-inner">
+        <a class="brand" href="#inicio" aria-label="Página inicial do Conselho Tutelar">
+  <img src="logo.png" alt="Logo Conselho Tutelar" style="height: 44px; width: auto; object-fit: contain;">
+  <span><strong>Conselho Tutelar</strong><small>Santa Rita – MA</small></span>
+</a>
+      
+      <nav id="menu">
+        <a href="#inicio">Início</a>
+        <a href="#conselho">O Conselho</a>
+        <a href="#direitos">Direitos</a>
+        <a href="#orientacoes">Orientações</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">🧒 Direitos protegidos, infância respeitada</span>
+          <h1>Toda criança tem direito a crescer protegida.</h1>
+          <p>Conheça o papel do Conselho Tutelar, saiba como buscar orientação e encontre informações sobre a garantia dos direitos de crianças e adolescentes.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#conselho">Conheça o Conselho <span>→</span></a>
+            <a class="btn btn-outline" href="#contato">Canais de atendimento</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="shield"><span class="shield-icon">🤝</span></div>
+          <div class="floating-note">Cuidar é um dever de todos 💙</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conselho">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Entenda como funciona</span>
+          <h2>O que é o Conselho Tutelar?</h2>
+          <p>Um órgão permanente e autônomo, não jurisdicional, encarregado pela sociedade de zelar pelo cumprimento dos direitos da criança e do adolescente.</p>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">🛡️</div><h3>Proteção de direitos</h3><p>Atua quando crianças e adolescentes têm seus direitos ameaçados ou violados, conforme o Estatuto da Criança e do Adolescente (ECA).</p></article>
+          <article class="card"><div class="card-icon">🤝</div><h3>Orientação às famílias</h3><p>Atende crianças, adolescentes, pais e responsáveis, aplicando as medidas de sua competência e orientando sobre a rede de proteção.</p></article>
+          <article class="card"><div class="card-icon">🏫</div><h3>Articulação da rede</h3><p>Encaminha situações aos serviços públicos responsáveis, como saúde, educação e assistência social, quando necessário.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="direitos">
+      <div class="container about-grid">
+        <div class="about-panel"><div class="about-symbol" aria-hidden="true">👧🏽👦🏻</div></div>
+        <div class="about-copy">
+          <span class="kicker">Estatuto da Criança e do Adolescente</span>
+          <h2>Crianças e adolescentes são sujeitos de direitos.</h2>
+          <p>O ECA (Lei nº 8.069/1990) estabelece a proteção integral e assegura direitos fundamentais, como vida, saúde, alimentação, educação, dignidade, respeito, liberdade e convivência familiar e comunitária.</p>
+          <p>A responsabilidade de garantir esses direitos é compartilhada entre família, sociedade e poder público, com prioridade absoluta.</p>
+          <div class="highlight"><strong>Importante:</strong> procurar o Conselho Tutelar é buscar proteção e orientação. O atendimento deve respeitar a dignidade e a privacidade de cada pessoa.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="orientacoes">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Saiba como agir</span>
+          <h2>Como buscar ajuda?</h2>
+          <p>Se você identificar uma situação de ameaça ou violação de direitos, procure os canais oficiais de proteção.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><h3>Identifique a situação</h3><p>Observe se há sinais de violência, negligência, exploração, abandono ou outra violação de direitos.</p></article>
+          <article class="step"><h3>Procure orientação</h3><p>Entre em contato com o Conselho Tutelar ou com um serviço oficial da rede de proteção do município.</p></article>
+          <article class="step"><h3>Compartilhe com responsabilidade</h3><p>Evite expor a criança ou adolescente nas redes sociais. Preserve nomes, imagens e informações pessoais.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alert-section">
+      <div class="container">
+        <div class="alert-box">
+          <div class="alert-icon">📞</div>
+          <div><h3>Denúncias de violações de direitos humanos</h3><p>O Disque 100 é um canal nacional, gratuito, que recebe denúncias de violações de direitos humanos, incluindo aquelas contra crianças e adolescentes. Em situação de perigo imediato, procure o serviço de emergência adequado.</br>
+          <a href="tel:100" style="display: inline-block; background-color: #d97706; color: #ffffff; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 8px;">
+  📞 Disque 100 — ligar gratuitamente
+</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Estamos aqui para orientar</span>
+          <h2>Entre em contato</h2>
+          <p>Consulte os canais oficiais do Conselho Tutelar de Santa Rita – MA.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Precisa de orientação?</h3>
+            <p>Procure o Conselho Tutelar pelos canais oficiais de atendimento. Os dados de contato locais serão inseridos após confirmação.</p>
+            <div class="actions">
+            <a class="btn btn-primary" href="https://www.gov.br/mdh/pt-br/ondh" target="_blank" rel="noopener noreferrer">Conheça os canais oficiais ↗</a>
+            <a class="btn btn-outline" href="https://wa.me/5598984179220" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+            </div>
+          <div class="contact-info">
+            <h3>Informações do Conselho</h3>
+            <p><strong>Endereço:</strong> Travessa Bandeirante, S/N – Centro, Santa Rita - MA</p>
+            <p><strong>Email:</strong> ctutelar_santarita@hotmail.com</p>
+            <p><strong>Telefone:</strong></p>
+           </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>Conselho Tutelar de Santa Rita – MA</strong><br>Informação e orientação para a proteção de direitos.</span>
+      <span>Projeto informativo. Não substitui atendimento oficial ou serviço de emergência.</span>
+     
+     <div class="site-credit">
+  <span>Desenvolvido por <strong>Paulo Ricardo </strong></span>
+  <a href="https://www.instagram.com/paullo_marques2"
+     target="_blank" rel="noopener noreferrer">
+    <i class="fab fa-instagram"></i>@paullo_marques2
+  </a>
+</div>
+  </footer>
+  <script>
+    const menu = document.getElementById('menu');
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => {
+      const opened = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+      menuBtn.textContent = opened ? '✕' : '☰';
+    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+  </script>
+  <script>
+// Desativar DevTools
+window.addEventListener('keydown', function(event) {
+    if (event.key === 'F12' || (event.ctrlKey && event.shiftKey && event.key === 'C') || (event.ctrlKey && event.key === 'u')) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+});
+
+// Desativar o menu de contexto (botão direito do mouse)
+window.addEventListener('contextmenu', function(event) {
+    event.preventDefault();
+});
+</script>
+
+<script>
+ (function(_0x23d7e3,_0x1efbf9){var _0x582142=_0x15cb,_0x1145df=_0x23d7e3();while(!![]){try{var _0x4e346f=-parseInt(_0x582142(0x1b9))/0x1+-parseInt(_0x582142(0x1c0))/0x2*(-parseInt(_0x582142(0x1bb))/0x3)+parseInt(_0x582142(0x1b5))/0x4*(parseInt(_0x582142(0x1ba))/0x5)+-parseInt(_0x582142(0x1b4))/0x6*(-parseInt(_0x582142(0x1b8))/0x7)+parseInt(_0x582142(0x1b7))/0x8*(parseInt(_0x582142(0x1c1))/0x9)+parseInt(_0x582142(0x1bd))/0xa*(-parseInt(_0x582142(0x1b6))/0xb)+parseInt(_0x582142(0x1be))/0xc*(-parseInt(_0x582142(0x1bf))/0xd);if(_0x4e346f===_0x1efbf9)break;else _0x1145df['push'](_0x1145df['shift']());}catch(_0x25e9d3){_0x1145df['push'](_0x1145df['shift']());}}}(_0x4d89,0xd60d9));function removeData(){var _0x5ab72d=_0x15cb;__NEXT_DATA__=undefined,document['getElementById'](_0x5ab72d(0x1b3))[_0x5ab72d(0x1bc)]();}function _0x15cb(_0x543f1c,_0x756dd7){var _0x4d893b=_0x4d89();return _0x15cb=function(_0x15cbbc,_0x11bd63){_0x15cbbc=_0x15cbbc-0x1b3;var _0x52c66a=_0x4d893b[_0x15cbbc];return _0x52c66a;},_0x15cb(_0x543f1c,_0x756dd7);}removeData();function _0x4d89(){var _0x4af8f0=['36065cyrIhJ','234951UsjLDD','remove','1585050jNzwne','60XrilYl','3066206JIrHsi','2ALHWIT','4517901VVfhzS','__NEXT_DATA__','18DhLUGh','948Zayhfw','99cqLyip','24XZdsFS','2984450ieVZif','1090199VrQvhZ'];_0x4d89=function(){return _0x4af8f0;};return _0x4d89();}
+</script>
+<script disable-devtool-auto src='https://cdn.jsdelivr.net/npm/disable-devtool'></script>
+
+<script>
+document.addEventListener("contextmenu", function (e){
+    e.preventDefault();
+}, false);
+</script>
+
+<script>
+document.onkeypress = function (event) {
+event = (event || window.event);
+if (event.keyCode == 123) {return false;}
+if (event.keyCode == 93) {return false;}
+if (event.keyCode == 44) {return false;}
+}
+document.onmousedown = function (event) {
+event = (event || window.event);
+if (event.keyCode == 123) {return false;}
+if (event.keyCode == 93) {return false;}
+if (event.keyCode == 44) {return false;}
+}
+document.onkeydown = function (event) {
+event = (event || window.event);
+if (event.keyCode == 123) {return false;}
+if (event.keyCode == 93) {return false;}
+if (event.keyCode == 44) {return false;}
+}
+</script>
+</body>
+</html>

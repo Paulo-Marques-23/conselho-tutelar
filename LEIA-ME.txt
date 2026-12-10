@@ -1,0 +1,6 @@
+CONSELHO TUTELAR DE SANTA RITA – MA
+Protótipo inicial do site institucional desenvolvido por meio de uma atividade de extenção
+
+OBS
+- Nao contém formulários para receber dados ou denuncias
+- O site é responsivo e utiliza HTML, CSS e JavaScript sem dependências externas.
